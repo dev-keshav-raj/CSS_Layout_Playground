@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Layout Playground & Sandbox</title>
+    <meta name="description"
+        content="An interactive playground and sandbox for exploring modern CSS layout techniques: Flexbox, Grid, Positioning, and Media Queries.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="brand-section">
+                <div class="brand-logo">
+                    <div class="logo-icon">CSS</div>
+                    <div class="brand-title">
+                        <h1>CSS Layout Playground By Keshav Raj</h1>
+                        <p>Interactive playground for Flexbox, Grid, Positioning, and Media Queries</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Navigation Buttons -->
+            <nav class="tab-navigation">
+                <button class="tab-btn active" data-tab="flex" id="nav-flex-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="9" y1="3" x2="9" y2="21"></line>
+                        <line x1="15" y1="3" x2="15" y2="21"></line>
+                    </svg>
+                    Flexbox
+                </button>
+                <button class="tab-btn" data-tab="grid" id="nav-grid-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="3" y1="9" x2="21" y2="9"></line>
+                        <line x1="3" y1="15" x2="21" y2="15"></line>
+                        <line x1="9" y1="3" x2="9" y2="21"></line>
+                        <line x1="15" y1="3" x2="15" y2="21"></line>
+                    </svg>
+                    CSS Grid
+                </button>
+                <button class="tab-btn" data-tab="position" id="nav-pos-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <line x1="12" y1="2" x2="12" y2="4"></line>
+                        <line x1="12" y1="20" x2="12" y2="22"></line>
+                        <line x1="2" y1="12" x2="4" y2="12"></line>
+                        <line x1="20" y1="12" x2="22" y2="12"></line>
+                    </svg>
+                    Positioning
+                </button>
+                <button class="tab-btn" data-tab="media" id="nav-mq-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                    Media Queries
+                </button>
+            </nav>
+        </header>
+
+        <!-- ==================== TABS CONTENT CONTAINER ==================== -->
+        <main>
+            <!-- 1. FLEXBOX PLAYGROUND -->
+            <section class="tab-content active" id="tab-flex" data-theme="flex">
+                <!-- Sidebar Controls -->
+                <aside class="control-sidebar">
+                    <div class="sidebar-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="color: var(--accent-flex)">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 8 8 12 12 16"></polyline>
+                            <line x1="16" y1="12" x2="8" y2="12"></line>
+                        </svg>
+                        Flex Container CSS
+                    </div>
+
+                    <div class="control-group">
+                        <label for="flex-direction">flex-direction</label>
+                        <select id="flex-direction">
+                            <option value="row" selected>row (default)</option>
+                            <option value="row-reverse">row-reverse</option>
+                            <option value="column">column</option>
+                            <option value="column-reverse">column-reverse</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="flex-wrap">flex-wrap</label>
+                        <select id="flex-wrap">
+                            <option value="nowrap" selected>nowrap (default)</option>
+                            <option value="wrap">wrap</option>
+                            <option value="wrap-reverse">wrap-reverse</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="justify-content">justify-content</label>
+                        <select id="justify-content">
+                            <option value="flex-start" selected>flex-start (default)</option>
+                            <option value="flex-end">flex-end</option>
+                            <option value="center">center</option>
+                            <option value="space-between">space-between</option>
+                            <option value="space-around">space-around</option>
+                            <option value="space-evenly">space-evenly</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="align-items">align-items</label>
+                        <select id="align-items">
+                            <option value="stretch" selected>stretch (default)</option>
+                            <option value="flex-start">flex-start</option>
+                            <option value="flex-end">flex-end</option>
+                            <option value="center">center</option>
+                            <option value="baseline">baseline</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="flex-gap">gap <span class="value-label" id="flex-gap-val">16px</span></label>
+                        <input type="range" id="flex-gap" min="0" max="40" value="16">
+                    </div>
+
+                    <div class="sidebar-title" style="margin-top: 1rem;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="color: var(--accent-flex)">
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                        </svg>
+                        Playground Configuration
+                    </div>
+
+                    <div class="control-group">
+                        <label>Flexible Item Sizes</label>
+                        <div class="switch-control">
+                            <span class="switch-label">Different widths/heights</span>
+                            <label class="switch-wrapper">
+                                <input type="checkbox" id="flex-random-sizes">
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Visualization Panel -->
+                <div class="main-display">
+                    <div class="canvas-panel">
+                        <div class="canvas-header">
+                            <span class="canvas-title">Flex Container Canvas</span>
+                            <div class="canvas-actions">
+                                <button class="canvas-btn" id="flex-add-item-btn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    Add Item
+                                </button>
+                                <button class="canvas-btn" id="flex-remove-item-btn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    Remove Item
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Flex Sandbox -->
+                        <div class="sandbox flex-sandbox" id="flex-sandbox" style="gap: 16px;">
+                            <div class="sandbox-item" data-index="1"><span class="item-label">1</span><span
+                                    class="item-subtext"></span></div>
+                            <div class="sandbox-item" data-index="2"><span class="item-label">2</span><span
+                                    class="item-subtext"></span></div>
+                            <div class="sandbox-item" data-index="3"><span class="item-label">3</span><span
+                                    class="item-subtext"></span></div>
+                            <div class="sandbox-item" data-index="4"><span class="item-label">4</span><span
+                                    class="item-subtext"></span></div>
+                        </div>
+
+                        <!-- Flex Item Editor (Conditional, slides up when a box is clicked) -->
+                        <div class="item-editor-panel" id="flex-item-editor">
+                            <div class="item-editor-title">
+                                <span>Flex Item <strong id="flex-item-id-display">#1</strong> CSS Settings</span>
+                                <button class="close-editor-btn" id="flex-close-editor">✕</button>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="flex-item-align-self">align-self</label>
+                                <select id="flex-item-align-self">
+                                    <option value="auto" selected>auto (default)</option>
+                                    <option value="flex-start">flex-start</option>
+                                    <option value="flex-end">flex-end</option>
+                                    <option value="center">center</option>
+                                    <option value="baseline">baseline</option>
+                                    <option value="stretch">stretch</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="flex-item-grow">flex-grow <span class="value-label"
+                                        id="flex-item-grow-val">0</span></label>
+                                <input type="range" id="flex-item-grow" min="0" max="5" value="0">
+                            </div>
+
+                            <div class="control-group">
+                                <label for="flex-item-shrink">flex-shrink <span class="value-label"
+                                        id="flex-item-shrink-val">1</span></label>
+                                <input type="range" id="flex-item-shrink" min="0" max="5" value="1">
+                            </div>
+
+                            <div class="control-group">
+                                <label for="flex-item-basis">flex-basis</label>
+                                <select id="flex-item-basis">
+                                    <option value="auto" selected>auto (default)</option>
+                                    <option value="0">0</option>
+                                    <option value="100px">100px</option>
+                                    <option value="200px">200px</option>
+                                    <option value="30%">30%</option>
+                                    <option value="50%">50%</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Code Snip Output -->
+                    <div class="code-panel">
+                        <div class="code-header">
+                            <span class="code-title">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="16 18 22 12 16 6"></polyline>
+                                    <polyline points="8 6 2 12 8 18"></polyline>
+                                </svg>
+                                Live Code Snippet
+                            </span>
+                        </div>
+                        <div class="code-snippet-container">
+                            <button class="copy-btn" id="flex-copy-btn" data-target="flex-code">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                            <pre><code id="flex-code"></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. GRID PLAYGROUND -->
+            <section class="tab-content" id="tab-grid" data-theme="grid">
+                <!-- Sidebar Controls -->
+                <aside class="control-sidebar">
+                    <div class="sidebar-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="color: var(--accent-grid)">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="3" y1="9" x2="21" y2="9"></line>
+                            <line x1="3" y1="15" x2="21" y2="15"></line>
+                            <line x1="9" y1="3" x2="9" y2="21"></line>
+                            <line x1="15" y1="3" x2="15" y2="21"></line>
+                        </svg>
+                        Grid Container CSS
+                    </div>
+
+                    <div class="control-group">
+                        <label for="grid-cols">grid-template-columns</label>
+                        <select id="grid-cols">
+                            <option value="repeat(3, 1fr)" selected>repeat(3, 1fr)</option>
+                            <option value="repeat(auto-fit, minmax(100px, 1fr))">repeat(auto-fit, minmax(100px, 1fr))
+                            </option>
+                            <option value="1fr 2fr 1fr">1fr 2fr 1fr</option>
+                            <option value="100px 1fr 100px">100px 1fr 100px</option>
+                            <option value="repeat(4, 1fr)">repeat(4, 1fr)</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="grid-rows">grid-template-rows</label>
+                        <select id="grid-rows">
+                            <option value="auto" selected>auto (default)</option>
+                            <option value="repeat(2, 100px)">repeat(2, 100px)</option>
+                            <option value="100px 1fr">100px 1fr</option>
+                            <option value="80px auto 80px">80px auto 80px</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="grid-gap">gap <span class="value-label" id="grid-gap-val">16px</span></label>
+                        <input type="range" id="grid-gap" min="0" max="40" value="16">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="grid-justify-items">justify-items</label>
+                        <select id="grid-justify-items">
+                            <option value="stretch" selected>stretch (default)</option>
+                            <option value="start">start</option>
+                            <option value="end">end</option>
+                            <option value="center">center</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="grid-align-items">align-items</label>
+                        <select id="grid-align-items">
+                            <option value="stretch" selected>stretch (default)</option>
+                            <option value="start">start</option>
+                            <option value="end">end</option>
+                            <option value="center">center</option>
+                        </select>
+                    </div>
+                </aside>
+
+                <!-- Visualization Panel -->
+                <div class="main-display">
+                    <div class="canvas-panel">
+                        <div class="canvas-header">
+                            <span class="canvas-title">CSS Grid Container Canvas</span>
+                            <div class="canvas-actions">
+                                <button class="canvas-btn" id="grid-add-item-btn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    Add Item
+                                </button>
+                                <button class="canvas-btn" id="grid-remove-item-btn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    Remove Item
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Grid Sandbox -->
+                        <div class="sandbox grid-sandbox" id="grid-sandbox"
+                            style="grid-template-columns: repeat(3, 1fr); gap: 16px;">
+                            <div class="sandbox-item" data-index="1"><span class="item-label">1</span><span
+                                    class="item-subtext"></span></div>
+                            <div class="sandbox-item" data-index="2"><span class="item-label">2</span><span
+                                    class="item-subtext"></span></div>
+                            <div class="sandbox-item" data-index="3"><span class="item-label">3</span><span
+                                    class="item-subtext"></span></div>
+                            <div class="sandbox-item" data-index="4"><span class="item-label">4</span><span
+                                    class="item-subtext"></span></div>
+                            <div class="sandbox-item" data-index="5"><span class="item-label">5</span><span
+                                    class="item-subtext"></span></div>
+                            <div class="sandbox-item" data-index="6"><span class="item-label">6</span><span
+                                    class="item-subtext"></span></div>
+                        </div>
+
+                        <!-- Grid Item Editor (Conditional, slides up when a box is clicked) -->
+                        <div class="item-editor-panel" id="grid-item-editor">
+                            <div class="item-editor-title">
+                                <span>Grid Item <strong id="grid-item-id-display">#1</strong> CSS Settings</span>
+                                <button class="close-editor-btn" id="grid-close-editor">✕</button>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="grid-item-col-span">grid-column span</label>
+                                <select id="grid-item-col-span">
+                                    <option value="auto" selected>auto (1 cell)</option>
+                                    <option value="span 2">span 2 (takes 2 cols)</option>
+                                    <option value="span 3">span 3 (takes 3 cols)</option>
+                                    <option value="1 / -1">1 / -1 (full width)</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="grid-item-row-span">grid-row span</label>
+                                <select id="grid-item-row-span">
+                                    <option value="auto" selected>auto (1 cell)</option>
+                                    <option value="span 2">span 2 (takes 2 rows)</option>
+                                    <option value="span 3">span 3 (takes 3 rows)</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="grid-item-justify-self">justify-self</label>
+                                <select id="grid-item-justify-self">
+                                    <option value="auto" selected>auto (default)</option>
+                                    <option value="start">start</option>
+                                    <option value="end">end</option>
+                                    <option value="center">center</option>
+                                    <option value="stretch">stretch</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="grid-item-align-self">align-self</label>
+                                <select id="grid-item-align-self">
+                                    <option value="auto" selected>auto (default)</option>
+                                    <option value="start">start</option>
+                                    <option value="end">end</option>
+                                    <option value="center">center</option>
+                                    <option value="stretch">stretch</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Code Snip Output -->
+                    <div class="code-panel">
+                        <div class="code-header">
+                            <span class="code-title">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="16 18 22 12 16 6"></polyline>
+                                    <polyline points="8 6 2 12 8 18"></polyline>
+                                </svg>
+                                Live Code Snippet
+                            </span>
+                        </div>
+                        <div class="code-snippet-container">
+                            <button class="copy-btn" id="grid-copy-btn" data-target="grid-code">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                            <pre><code id="grid-code"></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. POSITIONING PLAYGROUND -->
+            <section class="tab-content" id="tab-position" data-theme="position">
+                <!-- Sidebar Controls -->
+                <aside class="control-sidebar">
+                    <div class="sidebar-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="color: var(--accent-position)">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="4"></circle>
+                        </svg>
+                        Target Position CSS
+                    </div>
+
+                    <div class="control-group">
+                        <label for="pos-type">position</label>
+                        <select id="pos-type">
+                            <option value="static" selected>static (default)</option>
+                            <option value="relative">relative</option>
+                            <option value="absolute">absolute</option>
+                            <option value="fixed">fixed</option>
+                            <option value="sticky">sticky</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="switch-control">
+                            <span class="switch-label">Enable top offset</span>
+                            <label class="switch-wrapper">
+                                <input type="checkbox" id="pos-top-toggle">
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                        <div id="pos-top-slider-group" style="display: none; margin-top: 0.5rem;">
+                            <label for="pos-top">top <span class="value-label" id="pos-top-val">20px</span></label>
+                            <input type="range" id="pos-top" min="-60" max="120" value="20">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="switch-control">
+                            <span class="switch-label">Enable left offset</span>
+                            <label class="switch-wrapper">
+                                <input type="checkbox" id="pos-left-toggle">
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                        <div id="pos-left-slider-group" style="display: none; margin-top: 0.5rem;">
+                            <label for="pos-left">left <span class="value-label" id="pos-left-val">20px</span></label>
+                            <input type="range" id="pos-left" min="-60" max="120" value="20">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="switch-control">
+                            <span class="switch-label">Enable right offset</span>
+                            <label class="switch-wrapper">
+                                <input type="checkbox" id="pos-right-toggle">
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                        <div id="pos-right-slider-group" style="display: none; margin-top: 0.5rem;">
+                            <label for="pos-right">right <span class="value-label"
+                                    id="pos-right-val">20px</span></label>
+                            <input type="range" id="pos-right" min="-60" max="120" value="20">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="switch-control">
+                            <span class="switch-label">Enable bottom offset</span>
+                            <label class="switch-wrapper">
+                                <input type="checkbox" id="pos-bottom-toggle">
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                        <div id="pos-bottom-slider-group" style="display: none; margin-top: 0.5rem;">
+                            <label for="pos-bottom">bottom <span class="value-label"
+                                    id="pos-bottom-val">20px</span></label>
+                            <input type="range" id="pos-bottom" min="-60" max="120" value="20">
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Visualization Panel -->
+                <div class="main-display">
+                    <div class="canvas-panel">
+                        <div class="canvas-header">
+                            <span class="canvas-title">Positioning Canvas (Parent is Relative)</span>
+                        </div>
+
+                        <!-- Positioning Sandbox wrapper -->
+                        <div class="sandbox position-sandbox">
+                            <div class="position-container-wrapper">
+                                <div class="position-note" id="pos-explanation-note">
+                                    <strong>static</strong>: The element is positioned according to the normal flow of
+                                    the document. The top, right, bottom, left, and z-index properties have no effect.
+                                </div>
+                                <div class="position-area" id="pos-container">
+                                    <div class="origin-dot" id="origin-marker"></div>
+                                    <div class="position-box pos-sibling-1">Box 1 (static)</div>
+                                    <div class="position-box pos-target" id="pos-target-box">Target Box</div>
+                                    <div class="position-box pos-sibling-2">Box 3 (static)</div>
+                                    <div
+                                        style="height: 400px; padding: 10px; border-top: 1px dashed rgba(255,255,255,0.05); margin-top: 20px; font-size: 0.75rem; color: var(--text-muted);">
+                                        Scroll down here to test sticky positioning!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Code Snip Output -->
+                    <div class="code-panel">
+                        <div class="code-header">
+                            <span class="code-title">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="16 18 22 12 16 6"></polyline>
+                                    <polyline points="8 6 2 12 8 18"></polyline>
+                                </svg>
+                                Live Code Snippet
+                            </span>
+                        </div>
+                        <div class="code-snippet-container">
+                            <button class="copy-btn" id="pos-copy-btn" data-target="pos-code">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                            <pre><code id="pos-code"></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. MEDIA QUERIES DEMONSTRATION -->
+            <section class="tab-content" id="tab-media" data-theme="media">
+                <!-- Sidebar Controls -->
+                <aside class="control-sidebar">
+                    <div class="sidebar-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="color: var(--accent-mq)">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                        Device Viewport Simulator
+                    </div>
+
+                    <div class="control-group">
+                        <label>Select Screen Device Preset</label>
+                        <div class="device-presets">
+                            <button class="preset-btn" id="preset-mobile" data-width="400">Mobile</button>
+                            <button class="preset-btn" id="preset-tablet" data-width="650">Tablet</button>
+                            <button class="preset-btn active" id="preset-desktop" data-width="800">Desktop</button>
+                        </div>
+                    </div>
+
+                    <!-- Media Query Active state triggers display -->
+                    <div class="mq-rules-explanation">
+                        <h4>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            Breakpoint CSS Inspector
+                        </h4>
+                        <div class="mq-rules-list">
+                            <div class="mq-rule-item" id="rule-mq-mobile">
+                                <span>Mobile Layout</span>
+                                <code>@media (max-width: 500px)</code>
+                            </div>
+                            <div class="mq-rule-item" id="rule-mq-tablet">
+                                <span>Tablet Layout</span>
+                                <code>@media (max-width: 768px)</code>
+                            </div>
+                            <div class="mq-rule-item active" id="rule-mq-desktop">
+                                <span>Desktop Layout</span>
+                                <code>default style (width &gt; 768px)</code>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Visualization Panel -->
+                <div class="main-display">
+                    <div class="canvas-panel" style="min-height: 520px;">
+                        <div class="canvas-header">
+                            <span class="canvas-title">Simulated Grid Responsive Website</span>
+                            <span class="mq-indicator-badge" id="mq-badge">Active Breakpoint: Desktop</span>
+                        </div>
+
+                        <!-- Media Query Sandbox with slider + simulated frame -->
+                        <div class="sandbox media-query-sandbox">
+                            <div class="device-slider-container">
+                                <span>Simulated Width:</span>
+                                <input type="range" id="device-width-slider" min="320" max="800" value="800">
+                                <span id="device-width-val" class="screen-dimensions">800px</span>
+                            </div>
+
+                            <!-- Screen Device Frame -->
+                            <div class="device-frame-wrapper" id="device-viewport" style="width: 800px;">
+                                <div class="device-screen-overlay">
+                                    <span>🌐 https://css-playground.demo</span>
+                                    <span class="screen-dimensions" id="simulated-pixel-dimension">800 × 314px</span>
+                                </div>
+                                <div class="device-screen-content">
+
+                                    <!-- Simulated Responsive Page Inside Device -->
+                                    <div class="sim-page">
+                                        <header class="sim-header">
+                                            <div class="sim-logo">ResponsiveDesign</div>
+                                            <nav class="sim-nav">
+                                                <a href="#">Home</a>
+                                                <a href="#">Articles</a>
+                                                <a href="#">Dashboard</a>
+                                            </nav>
+                                            <button class="sim-menu-toggle">☰</button>
+                                        </header>
+
+                                        <div class="sim-main-container">
+                                            <aside class="sim-sidebar">
+                                                <div class="sim-sidebar-item">📊 Stats</div>
+                                                <div class="sim-sidebar-item">👤 Profile</div>
+                                                <div class="sim-sidebar-item">⚙️ Settings</div>
+                                            </aside>
+
+                                            <main class="sim-content">
+                                                <div class="sim-hero-card">
+                                                    <h3>Premium Web Experience</h3>
+                                                    <p>This layout uses CSS Grid for the sidebar structure and Flexbox
+                                                        for the header nav. Grab the simulated width slider above to
+                                                        inspect media queries.</p>
+                                                </div>
+                                                <div class="sim-grid-cards">
+                                                    <div class="sim-card">
+                                                        <h4>Grid Card A</h4>
+                                                        <p>Responsive multi-column card component grid.</p>
+                                                    </div>
+                                                    <div class="sim-card">
+                                                        <h4>Grid Card B</h4>
+                                                        <p>Automatically stacks vertically on smaller mobile displays.
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </main>
+                                        </div>
+
+                                        <footer class="sim-footer">
+                                            © 2026 Keshav Raj
+                                        </footer>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Code Snip Output -->
+                    <div class="code-panel">
+                        <div class="code-header">
+                            <span class="code-title">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="16 18 22 12 16 6"></polyline>
+                                    <polyline points="8 6 2 12 8 18"></polyline>
+                                </svg>
+                                Responsive CSS Rules Highlight
+                            </span>
+                        </div>
+                        <div class="code-snippet-container">
+                            <button class="copy-btn" id="mq-copy-btn" data-target="mq-code">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy
+                            </button>
+                            <pre><code id="mq-code"></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
